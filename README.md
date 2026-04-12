@@ -14,7 +14,7 @@ v4l2_camera_node       image_binarizer       line_center_detector       gopigo_l
      │                      │                       │                         │                           │
      │ /image_raw           │  /image_contour       │   /line_offset          │   /cmd_vel                │
      ├─────────────────────►├──────────────────────►├────────────────────────►├──────────────────────────►│
-     │ sensor_msgs/Image    │  sensor_msgs/Image    │   std_msgs              │  geometry_msgs/Twist      │
+     │ sensor_msgs/Image    │  sensor_msgs/Image    │   std_msgs/Float32      │  geometry_msgs/Twist      │
 ```
 
 - **v4l2_camera_node** — capture les images de la caméra Pi et les publie sur `/image_raw`.
