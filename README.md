@@ -2,7 +2,7 @@
 
 # Suivi de Ligne GoPiGo — ROS 2
 
-Système de suivi de ligne par vision pour le robot GoPiGo3 sous ROS 2. Le robot détecte une ligne colorée (noire sur fond blanc) via sa caméra embarquée, calcule une erreur de suivi, et se dirige le long de la ligne à l'aide d'un correcteur PID.
+Système de suivi de ligne par vision pour le robot GoPiGo3 sous ROS 2. Le robot détecte une ligne colorée (blanche sur fond noir) via sa caméra embarquée, calcule une erreur de suivi, et se dirige le long de la ligne à l'aide d'un correcteur PID.
 
 ## Architecture
 
