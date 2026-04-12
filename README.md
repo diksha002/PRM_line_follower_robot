@@ -12,9 +12,9 @@ Le système est composé de cinq nœuds répartis dans deux packages, communiqua
 v4l2_camera_node       image_binarizer       line_center_detector       gopigo_line_controller       gopigo_driver
   (caméra)              (binarisation)         (calcul erreur)            (PID)                       (moteurs)
      │                      │                       │                         │                           │
-     │ /image_raw           │  image_contour/       │   /line_offset          │   /cmd_vel                │
+     │ /image_raw           │  /image_contour       │   /line_offset          │   /cmd_vel                │
      ├─────────────────────►├──────────────────────►├────────────────────────►├──────────────────────────►│
-     │ sensor_msgs/Image    │  topic                │   std_msgs/Float32      │  geometry_msgs/Twist      │
+     │ sensor_msgs/Image    │  sensor_msgs/Image    │   std_msgs              │  geometry_msgs/Twist      │
 ```
 
 - **v4l2_camera_node** — capture les images de la caméra Pi et les publie sur `/image_raw`.
