@@ -40,21 +40,24 @@ sudo apt install ros-jazzy-v4l2-camera ros-jazzy-cv-bridge
 ## Compilation
 
 ```bash
-# 1. Cloner le dépôt dans votre espace de travail
-cd ~/ros2_ws/src
+# 1. Cloner le dépôt
 git clone <url-du-depot>
-
-# 2. Compiler les deux packages
+ 
+# 2. Copier les deux packages dans le workspace
+cp -r PRM_line_detector/line_detection ~/ros2_ws/src/
+cp -r PRM_line_detector/gopigo_driver ~/ros2_ws/src/
+ 
+# 3. Compiler les deux packages
 cd ~/ros2_ws
-colcon build --packages-select line_detection gopigo_driver
-
-# 3. Sourcer le workspace
+colcon build
+ 
+# 4. Sourcer le workspace
 source install/setup.bash
 ```
 
 ## Utilisation
 
-Ouvrir six terminaux. Dans chacun, sourcer ROS 2 et le workspace au préalable :
+Ouvrir six terminaux en se connectant en ssh à la raspberry pi. Dans chacun, sourcer ROS 2 et le workspace au préalable :
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -117,8 +120,8 @@ ros2 topic echo /line_offset
 # Surveiller les commandes de vitesse
 ros2 topic echo /cmd_vel
 
-# Visualiser l'image traitée (si publiée)
-ros2 run rqt_image_view rqt_image_view
+# Visualiser l'image traitée
+rviz2
 ```
 
 ## Structure du projet
