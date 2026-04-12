@@ -55,6 +55,26 @@ colcon build
 source install/setup.bash
 ```
 
+## Points d'entrée (Entry Points)
+ 
+Chaque package déclare ses nœuds exécutables dans le `setup.py` via `console_scripts`. C'est ce qui permet d'utiliser `ros2 run` :
+ 
+**gopigo_driver/setup.py** :
+```python
+'console_scripts': [
+    'gopigo_driver = gopigo_driver.gopigo_driver:main',
+    'gopigo_line_controller = gopigo_driver.gopigo_line_controller: main',
+],
+```
+ 
+**line_detection/setup.py** :
+```python
+'console_scripts': [
+    'image_binarizer = line_detection.image_binarizer:main',
+    'line_center_detector = line_detection.line_center_detector: main',
+],
+```
+
 ## Utilisation
 
 Ouvrir six terminaux en se connectant en ssh à la raspberry pi. Dans chacun, sourcer ROS 2 et le workspace au préalable :
