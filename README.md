@@ -18,8 +18,8 @@ v4l2_camera_node       image_binarizer       line_center_detector       gopigo_l
 ```
 
 - **v4l2_camera_node** — capture les images de la caméra Pi et les publie sur `/image_raw`.
-- **image_binarizer** (`line_detection`) — souscrit à l'image brute, la convertit en niveaux de gris et la binarise pour isoler la ligne.
-- **line_center_detector** (`line_detection`) — trouve le centre de gravité de la ligne, calcule l'erreur en pixels (centre de l'image − centre de la ligne) et la publie en `Float32` sur `/line_offset`.
+- **image_binarizer** (`line_detection`) — souscrit à `/image_raw`, binarise l'image, détecte et dessine le plus grand contour, puis le publie sur `/image_contour`.
+- **line_center_detector** (`line_detection`) — souscrit à `/image_contour`, calcule l'écart entre le centre de la ligne et le centre de la caméra, puis le publie sur `/line_offset`.
 - **gopigo_line_controller** (`gopigo_driver`) — souscrit à `/line_offset`, applique un correcteur PID et publie une commande `Twist` sur `/cmd_vel`. La vitesse linéaire diminue proportionnellement lorsque la vitesse angulaire augmente, pour un virage en douceur.
 - **gopigo_driver** (`gopigo_driver`) — souscrit à `/cmd_vel`, convertit les vitesses linéaire/angulaire en puissance moteur gauche/droite et pilote les moteurs du GoPiGo3 via `gopigo3.GoPiGo3()`.
 
